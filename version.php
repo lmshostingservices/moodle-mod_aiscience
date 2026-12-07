@@ -25,8 +25,8 @@
 defined('MOODLE_INTERNAL') || die();
 
 $plugin->component = 'mod_aiscience';
-$plugin->version   = 2026112600;
-$plugin->requires  = 2024100700; // Moodle 4.5 LTS.
+$plugin->version   = 2026120700;
+$plugin->requires  = 2024042200; // Moodle 4.4 (supported and tested on 4.5 LTS to 5.3).
 $plugin->supported = [405, 503];
 $plugin->maturity  = MATURITY_STABLE;
-$plugin->release   = '1.4.0';
+$plugin->release   = '1.4.1';

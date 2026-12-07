@@ -19,6 +19,8 @@ namespace mod_aiscience;
 use mod_aiscience\ai\generator;
 use mod_aiscience\ai\lmslabs;
 
+#[\PHPUnit\Framework\Attributes\CoversClass(byok::class)]
+#[\PHPUnit\Framework\Attributes\CoversClass(generator::class)]
 /**
  * Tests for plans, experiments and marking on the site's own AI.
  *
@@ -31,8 +33,6 @@ use mod_aiscience\ai\lmslabs;
  * @covers     \mod_aiscience\byok
  * @covers     \mod_aiscience\ai\generator
  */
-#[\PHPUnit\Framework\Attributes\CoversClass(byok::class)]
-#[\PHPUnit\Framework\Attributes\CoversClass(generator::class)]
 final class byok_test extends \advanced_testcase {
     /** @var array Requests the mocked Anthropic received: [url, body]. */
     protected $requests = [];
@@ -97,7 +97,7 @@ final class byok_test extends \advanced_testcase {
      * A plan is asked for as the service asks for it, checked, and charges nothing.
      */
     public function test_plan(): void {
-        $this->answers = ["```json\n{\"title\":\"Angle of light\",\"stages\":[{\"name\":\"Predict\"}]}\n```"];
+        $this->answers = ["\x60\x60\x60json\n{\"title\":\"Angle of light\",\"stages\":[{\"name\":\"Predict\"}]}\n\x60\x60\x60"];
         $text = generator::complete('Plan a Year 8 lesson on refraction.', 1, 2, 9000, 'plan');
         $this->assertStringContainsString('Angle of light', $text);
         $this->assertCount(1, $this->requests);
@@ -133,8 +133,10 @@ final class byok_test extends \advanced_testcase {
         $this->answers = ['Here you go: {"claim":3,"evidence":2.5,"reasoning":4,"reason":"Clear","feedback":"Nice"}'];
         $instance = (object) ['id' => 5, 'course' => 6, 'question' => 'Why does light bend?', 'yearlevel' => '8'];
         $result = generator::suggest_rubric($instance, 'Light slows in glass.', 1, 2, 7);
-        $this->assertSame(['claim' => 3, 'evidence' => 2, 'reasoning' => 4, 'reason' => 'Clear', 'feedback' => 'Nice'],
-            $result);
+        $this->assertSame(
+            ['claim' => 3, 'evidence' => 2, 'reasoning' => 4, 'reason' => 'Clear', 'feedback' => 'Nice'],
+            $result
+        );
         $this->assertSame(600, $this->requests[1][1]['max_tokens']);
         $this->assertSame(0, $DB->count_records('aiscience_credit'));
     }
@@ -178,7 +180,7 @@ final class byok_test extends \advanced_testcase {
      * The service's JSON finder: the first balanced object, fences stripped, braces in strings ignored.
      */
     public function test_first_object(): void {
-        $this->assertEquals((object) ['a' => '}{'], byok::first_object("```json\n{\"a\":\"}{\"} {\"b\":1}\n```"));
+        $this->assertEquals((object) ['a' => '}{'], byok::first_object("\x60\x60\x60json\n{\"a\":\"}{\"} {\"b\":1}\n\x60\x60\x60"));
         $this->assertSame('AI returned an unusable lesson plan', byok::check('plan', '{}'));
         $this->assertSame('AI reply was not valid JSON', byok::first_object('{"a":1'));
         $this->assertNull(byok::check('mark', '{"q1":5}', ['q1']));

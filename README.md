@@ -1,5 +1,11 @@
 # AI Science Experiment for Moodle™
 
+## Summary
+
+A Moodle activity that turns a teacher's brief into an interactive, gradebook-linked science experiment with a Claim-Evidence-Reasoning report.
+
+## Description
+
 `mod_aiscience` is a Moodle activity that turns a teacher's brief into an interactive science experiment. Students explore, predict, measure, record findings and write a Claim-Evidence-Reasoning report that the teacher grades into the Moodle gradebook.
 
 ## Requirements

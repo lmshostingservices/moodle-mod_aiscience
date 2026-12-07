@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.4.1 - 2026-12-07
+
+- Code-quality release: passes Moodle's plugin checks (coding style, documentation comments, stylesheet). No changes to features or settings.
+- The rebuilt JavaScript now matches its source exactly.
+- Moodle 4.4 sites can now install the plugin (the supported and tested range is still Moodle 4.5 to 5.3).
+
 ## 1.4.0 (2026-11-26)
 
 Bring your own AI

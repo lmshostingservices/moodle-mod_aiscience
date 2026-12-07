@@ -185,7 +185,9 @@ class byok {
      */
     public static function first_object(string $text) {
         $ws = '[' . self::WS . ']';
-        $stripped = preg_replace(['/^' . $ws . '*```(?:json)?' . $ws . '*/iu', '/' . $ws . '*```' . $ws . '*$/Du'], '', $text, 1);
+        // Code fences are three backticks, written as \x60{3} for the regular expression.
+        $fences = ['/^' . $ws . '*\x60{3}(?:json)?' . $ws . '*/iu', '/' . $ws . '*\x60{3}' . $ws . '*$/Du'];
+        $stripped = preg_replace($fences, '', $text, 1);
         $start = -1;
         $depth = 0;
         $quoted = false;
